@@ -1,7 +1,6 @@
-The game is broken up into stories. From the title screen you can choose which story to explore. At the moment, each story has its own locations, monsters, character classes, and skills. 
-
-
 #Story files
+
+The game is broken up into stories. From the title screen you can choose which story to explore. At the moment, each story has its own locations, monsters, character classes, and skills. 
 
 A story file is a json file which describese all of the attributes of the story. Adding a new story simply involves creating the appropriate json file and including it in the list in stories.txt. The wscript file has been modified to automatically process the stories and include them in the build.
 
@@ -19,6 +18,8 @@ A story file is a json file which describese all of the attributes of the story.
 * "dungeons": <list> <dungeon> # A list of dungeons. At processing, each dungeon is turned into a list of locations.
 * "skills": <list> <skill> # A list of the skills available to monsters int the story
 * "battlers": <list> <battler> # A list of battlers available to the locations, and available as classes.
+* "skill_files": <list> <string> # A list of filenames. Each json file should contain a list of "skills" which will be added directly to story["skills"]
+* "battler_files": <list> <string> # A list of filenames. Each json file should contain a list of "battlers" which will be added directly to story["battlers"]
 
 ##Location
 
