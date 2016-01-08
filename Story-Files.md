@@ -53,22 +53,26 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 * "name": <string>
 * "description": <string>
 * "type": <string> # Must be from the list g_skill_types at the top of process_stories.py. Will be turned into integers during processing. This determines how the skill behaves.
-*     g_skill_types["attack"] = 0
-*     g_skill_types["heal"] = 1
-*     g_skill_types["counter"] = 2
-*     g_skill_types["buff"] = 3
-*     g_skill_types["debuff"] = 4
+
+    >`g_skill_types["attack"] = 0`  
+    >`g_skill_types["heal"] = 1`  
+    >`g_skill_types["counter"] = 2`  
+    >`g_skill_types["buff"] = 3`  
+    >`g_skill_types["debuff"] = 4`  
+
 * "speed": <integer> # How quickly the skill executes after being chosen.
 * "damage_types": <list> <string> # These strings must be from g_damage_types at the top of process_stories.py. This will be turned into a bitfield during processing.
-*     g_damage_types["physical"] = 1 << 0
-*     g_damage_types["magic"] = 1 << 1
-*     g_damage_types["fire"] = 1 << 2
-*     g_damage_types["ice"] = 1 << 3
-*     g_damage_types["lightning"] = 1 << 4
-*     g_damage_types["slashing"] = 1 << 5
-*     g_damage_types["piercing"] = 1 << 6
-*     g_damage_types["bludgeoning"] = 1 << 7
-*     g_damage_types["holy"] = 1 << 8
+
+    >`g_damage_types["physical"] = 1 << 0`  
+    >`g_damage_types["magic"] = 1 << 1`  
+    >`g_damage_types["fire"] = 1 << 2`  
+    >`g_damage_types["ice"] = 1 << 3`  
+    >`g_damage_types["lightning"] = 1 << 4`  
+    >`g_damage_types["slashing"] = 1 << 5`  
+    >`g_damage_types["piercing"] = 1 << 6`  
+    >`g_damage_types["bludgeoning"] = 1 << 7`  
+    >`g_damage_types["holy"] = 1 << 8`
+
 * "potency": <integer> # How strong the skill is.
 * "cooldown": <integer> # How many combat rounds must pass before the skill is ready to be used again
 
@@ -79,12 +83,14 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 * "description" <string>
 * "image" <string> # The image used for the battler during combat. Must already by included in appinfo.json.
 * "combatantclass": <dict> # This dict has keys from g_combatant_stats and values from g_combatant_ranks. All will be turned into integer values in processing
-*     g_combatant_stats = ["strength", "magic", "defense", "magic_defense", "speed", "health"]
-*     g_combatant_ranks["rankf"] = 0
-*     g_combatant_ranks["ranke"] = 1
-*     g_combatant_ranks["rankd"] = 2
-*     g_combatant_ranks["rankc"] = 3
-*     g_combatant_ranks["rankb"] = 4
-*     g_combatant_ranks["ranka"] = 5
-*     g_combatant_ranks["ranks"] = 6
+
+    >`g_combatant_stats = ["strength", "magic", "defense", "magic_defense", "speed", "health"]`  
+    >`g_combatant_ranks["rankf"] = 0`  
+    >`g_combatant_ranks["ranke"] = 1`  
+    >`g_combatant_ranks["rankd"] = 2`  
+    >`g_combatant_ranks["rankc"] = 3`  
+    >`g_combatant_ranks["rankb"] = 4`  
+    >`g_combatant_ranks["ranka"] = 5`  
+    >`g_combatant_ranks["ranks"] = 6`
+
 * "skill_list": <list> <skillentry> # Each skill entry must have the id of a skill that is defined in the file, as well as the minimum level for the monster to have access to it. This way more powerful monsters and players get access to a wider variety of skills.
