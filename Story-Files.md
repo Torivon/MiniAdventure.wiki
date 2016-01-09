@@ -100,3 +100,18 @@ A dungeon will be unrolled into a series of locations. These locations alternate
     >`g_combatant_ranks["ranks"] = 6`
 
 * "skill_list": \<list\> \<skillentry\> # Each skill entry must have the id of a skill that is defined in the file, as well as the minimum level for the monster to have access to it. This way more powerful monsters and players get access to a wider variety of skills.
+* "vulnerable": \<list\> \<string\> # damage types the battler takes extra damage from
+* "resistant": \<list\> \<string\> # damage types the battler takes less damage from
+* "immune": \<list\> \<string\> # damage types the battler takes no damage from
+* "absorb": \<list\> \<string\> # damage types the battler heals from
+* These all use the same values as skills' damage types:
+
+    >`g_damage_types["physical"] = 1 << 0`  
+    >`g_damage_types["magic"] = 1 << 1`  
+    >`g_damage_types["fire"] = 1 << 2`  
+    >`g_damage_types["ice"] = 1 << 3`  
+    >`g_damage_types["lightning"] = 1 << 4`  
+    >`g_damage_types["slashing"] = 1 << 5`  
+    >`g_damage_types["piercing"] = 1 << 6`  
+    >`g_damage_types["bludgeoning"] = 1 << 7`  
+    >`g_damage_types["holy"] = 1 << 8`
