@@ -21,7 +21,7 @@ The main point of the design of MiniAdventure is so that other people can tell t
 
 1. Download to a local PC
 
-    1. Go to your fork of the repository. It should have a URL like https://github.com/<username>/MiniAdventure
+    1. Go to your fork of the repository. It should have a URL like https://github.com/username/MiniAdventure
     1. There should be a "Download Zip" button, and next to that, a link to open the repository in Github desktop. If you are comfortable with the command-line tool, feel free to use that.
 
 1. Run init_new_project.py
