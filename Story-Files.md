@@ -18,6 +18,8 @@ A story file is a json file which describese all of the attributes of the story.
 * "dungeons": \<list\> \<dungeon\> # A list of dungeons. At processing, each dungeon is turned into a list of locations.
 * "skills": \<list\> \<skill\> # A list of the skills available to monsters int the story
 * "battlers": \<list\> \<battler\> # A list of battlers available to the locations, and available as classes.
+* "dialog": \<list\> \<dialog\> # A list of dialog available to events and the story itself
+# "events": \<list\> \<event\> # A list of events that can be attached to locations and battlers
 * "skill_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of "skills" which will be added directly to story["skills"]
 * "battler_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of "battlers" which will be added directly to story["battlers"]
 
@@ -36,6 +38,9 @@ A story file is a json file which describese all of the attributes of the story.
     >`g_location_properties["rest_area"] = 1 << 0`  
     >`g_location_properties["game_win"] = 1 << 1`  
     >`g_location_properties["level_up"] = 1 << 2`  
+
+* "initial_event": \<string\> # Identifier for an event that determines whether this event is accessible from other locations. It also sets game state variables on arrival to the location
+* "events": \<list\> \<string\> # A list of events the player can choose to interact with while at the location
 
 ##Dungeon
 
@@ -100,6 +105,7 @@ A dungeon will be unrolled into a series of locations. These locations alternate
     >`g_combatant_ranks["ranks"] = 6`
 
 * "skill_list": \<list\> \<skillentry\> # Each skill entry must have the id of a skill that is defined in the file, as well as the minimum level for the monster to have access to it. This way more powerful monsters and players get access to a wider variety of skills.
+# "event": \<string\> # An identifier for an event, which determines whether that monster can appear as an opponent. In addition, the event can change game states when the monster is defeated.
 * "vulnerable": \<list\> \<string\> # damage types the battler takes extra damage from
 * "resistant": \<list\> \<string\> # damage types the battler takes less damage from
 * "immune": \<list\> \<string\> # damage types the battler takes no damage from
@@ -115,3 +121,15 @@ A dungeon will be unrolled into a series of locations. These locations alternate
     >`g_damage_types["piercing"] = 1 << 6`  
     >`g_damage_types["bludgeoning"] = 1 << 7`  
     >`g_damage_types["holy"] = 1 << 8`
+
+##Event
+
+* "id": \<string\> # unique identifier used by other object types to link to events
+* "dialog": \<string\> # A dialog to play when the event is triggered. This works for events in locations, but not for battlers.
+* "positive_prerequisites": \<list\> \<string\> # A list of game state variables that are all required to be true for the event to appear. 
+* "negative_prerequisites": \<list\> \<string\> # A list of game state variables that are all required to be false for the event to appear. 
+* "state_changes": \<list\> \<string\> # A list of game state variables that will be set to true when the event is triggered. If the event has a dialog with the "allow_cancel" field set to true, the player can cancel the dialog to stop the state changes from happening.
+
+##Game State Variables
+
+Game state variables are defined and used in events. The creator of a story does not need to make any kind of global list. Simply using a variable name in a prerequisite or state-change list will allocate a spot in the bit array for that variable. By default, each story is limited to 256 boolean variables. 
