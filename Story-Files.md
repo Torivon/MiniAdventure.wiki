@@ -107,7 +107,7 @@ A dungeon will be unrolled into a series of locations. These locations alternate
     >`g_combatant_ranks["ranks"] = 6`
 
 * "skill_list": \<list\> \<skillentry\> # Each skill entry must have the id of a skill that is defined in the file, as well as the minimum level for the monster to have access to it. This way more powerful monsters and players get access to a wider variety of skills.
-# "event": \<string\> # An identifier for an event, which determines whether that monster can appear as an opponent. In addition, the event can change game states when the monster is defeated.
+* "event": \<string\> # An identifier for an event, which determines whether that monster can appear as an opponent. In addition, the event can change game states when the monster is defeated.
 * "vulnerable": \<list\> \<string\> # damage types the battler takes extra damage from
 * "resistant": \<list\> \<string\> # damage types the battler takes less damage from
 * "immune": \<list\> \<string\> # damage types the battler takes no damage from
