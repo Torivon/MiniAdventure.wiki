@@ -39,7 +39,7 @@ The main point of the design of MiniAdventure is so that other people can tell t
 
 1. Add any necessary art
 
-    1. Make art for each monster and location. 
+    1. Make [art](https://github.com/Torivon/MiniAdventure/wiki/Making-Art) for each monster and location. 
         * These pieces should be 80x80 and included in src_data/images. For now, I have been unable to get MiniAdventure small enough to run on Aplite devices, so you only need to create color images. I will keep trying, though.
         * They should be referred to by name in the story json file.
 
