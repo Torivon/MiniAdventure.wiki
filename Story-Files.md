@@ -130,7 +130,8 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 * "dialog": \<string\> # A dialog to play when the event is triggered. This works for events in locations, but not for battlers.
 * "positive_prerequisites": \<list\> \<string\> # A list of game state variables that are all required to be true for the event to appear. 
 * "negative_prerequisites": \<list\> \<string\> # A list of game state variables that are all required to be false for the event to appear. 
-* "state_changes": \<list\> \<string\> # A list of game state variables that will be set to true when the event is triggered. If the event has a dialog with the "allow_cancel" field set to true, the player can cancel the dialog to stop the state changes from happening.
+* "positive_state_changes": \<list\> \<string\> # A list of game state variables that will be set to true when the event is triggered. If the event has a dialog with the "allow_cancel" field set to true, the player can cancel the dialog to stop the state changes from happening.
+* "negative_state_changes": \<list\> \<string\> # A list of game state variables that will be set to false when the event is triggered. If the event has a dialog with the "allow_cancel" field set to true, the player can cancel the dialog to stop the state changes from happening.
 
 ##Game State Variables
 
