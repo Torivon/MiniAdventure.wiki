@@ -17,6 +17,8 @@ A story file is a json file which describese all of the attributes of the story.
 * "opening_dialog": \<string\> # The identifier for a dialog to play whenever the game is reset.
 * "win_dialog": \<string\> # The identifier for a dialog to play when the player finishes the game.
 * "locations": \<list\> \<location\> # This is a list of location objects to which the player can travel
+* "default_activity_tracking": \<bool\> # This determines whether paths default to activity tracking or not. Defaults to False
+* "activity_threshold": \<integer\> # The number of active seconds per minute the player must maintain in order to count as active. Defaults to 30.
 * "dungeons": \<list\> \<dungeon\> # A list of dungeons. At processing, each dungeon is turned into a list of locations.
 * "skills": \<list\> \<skill\> # A list of the skills available to monsters int the story
 * "battlers": \<list\> \<battler\> # A list of battlers available to the locations, and available as classes.
@@ -43,6 +45,12 @@ A story file is a json file which describese all of the attributes of the story.
 
 * "initial_event": \<string\> # Identifier for an event that determines whether this event is accessible from other locations. It also sets game state variables on arrival to the location
 * "events": \<list\> \<string\> # A list of events the player can choose to interact with while at the location
+* "use_activity_tracking": \<integer\> # Determine whether this path makes use of activity tracking. 0 is false, 1 is true, and 2 means to use the default for the story. Defaults to 2.
+* "inactive_speed": \<integer\> # How many points of progress the player makes per minute of inactivity. Default is 1.
+* "active_speed": \<integer\> # How many points of progress the player makes per minute of activity. Default is 1.
+* "skip_encounters_if_active": \<bool\> # Whether monster encounters are skipped while the user is active. Requires the current path to "use_activity_tracking". Defaults to True.
+* "grant_xp_for_skipped_encounters": \<bool\> # Determines whether the player is granted experience for skipped encounters as if they had defeated the monster. Defaults to False.
+* "extend_path_during_activity": \<bool\> # Allows the designer to extend a path for as long as the player is active. This can prevent interruption where the user is notified of arriving at their destination before they are done being active. It can also allow for increased experience gain if "grant_xp_for_skipped_encounters" is true. Defaults to False.
 
 ##Dungeon
 
@@ -59,6 +67,12 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 * "encounter_chance": \<integer\> # The chance of an encounter on dungeon floors.
 * "monsters": \<list\> \<string\> # The ids of the battlers to be seen in the dungeon. These will only show up on the floors with length \> 0, and not on the fixed locations.
 * "monster_scaling": \<integer\> # The number of floors between adding a new monster to the mix. If this is 0, all monsters are available on all floors.
+* "use_activity_tracking": \<integer\> # Determine whether this dungeon's paths make use of activity tracking. 0 is false, 1 is true, and 2 means to use the default for the story. Defaults to 2.
+* "inactive_speed": \<integer\> # How many points of progress the player makes per minute of inactivity. Default is 1.
+* "active_speed": \<integer\> # How many points of progress the player makes per minute of activity. Default is 1.
+* "skip_encounters_if_active": \<bool\> # Whether monster encounters are skipped while the user is active. Requires the current path to "use_activity_tracking". Defaults to True.
+* "grant_xp_for_skipped_encounters": \<bool\> # Determines whether the player is granted experience for skipped encounters as if they had defeated the monster. Defaults to False.
+* "extend_path_during_activity": \<bool\> # Allows the designer to extend a path for as long as the player is active. This can prevent interruption where the user is notified of arriving at their destination before they are done being active. It can also allow for increased experience gain if "grant_xp_for_skipped_encounters" is true. Defaults to False.
 
 ##Skill
 
