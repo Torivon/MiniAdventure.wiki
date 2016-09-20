@@ -159,7 +159,9 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 * "prerequisites": \<dictionary\> \<string\>:\<value\> # This provides a list of prerequisites based on battle state. There are currently 3 supported prerequisite types:
 
     >`monster_health_below_percent`
+
     >`player_health_below_percent`
+
     >`time_above : This counts time ticks since the last battler initialization, so you can have two battlers swap back and forth every 10 time ticks if they each have a time_above of 10.`
 
 ##Game State Variables
