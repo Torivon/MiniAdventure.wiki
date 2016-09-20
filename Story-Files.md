@@ -122,6 +122,7 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 
 * "skill_list": \<list\> \<skillentry\> # Each skill entry must have the id of a skill that is defined in the file, as well as the minimum level for the monster to have access to it. This way more powerful monsters and players get access to a wider variety of skills.
 * "event": \<string\> # An identifier for an event, which determines whether that monster can appear as an opponent. In addition, the event can change game states when the monster is defeated.
+* "battle_events": \<list\> \<string\> # A list of Battle Events that can be active while in combat with the battler. 
 * "vulnerable": \<list\> \<string\> # damage types the battler takes extra damage from
 * "resistant": \<list\> \<string\> # damage types the battler takes less damage from
 * "immune": \<list\> \<string\> # damage types the battler takes no damage from
@@ -146,6 +147,20 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 * "negative_prerequisites": \<list\> \<string\> # A list of game state variables that are all required to be false for the event to appear. 
 * "positive_state_changes": \<list\> \<string\> # A list of game state variables that will be set to true when the event is triggered. If the event has a dialog with the "allow_cancel" field set to true, the player can cancel the dialog to stop the state changes from happening.
 * "negative_state_changes": \<list\> \<string\> # A list of game state variables that will be set to false when the event is triggered. If the event has a dialog with the "allow_cancel" field set to true, the player can cancel the dialog to stop the state changes from happening.
+
+## Battle Events
+
+* "id": \<string\> # unique identifier used by other object types to link to battle events
+* "dialog": \<string\> # A dialog to play when the event is triggered.
+* "battler_switch": \<bool\> # Whether to switch to a new battler when the event is triggered. This can be used to change the state of an enemy, or to generate sequential fights.
+* "automatic": \<bool\> # Determines whether this event is in a list to be activated by the player, or happens automatically.
+* "full_heal_on_switch": \<bool\> # Determines whether to fully heal the enemy on battler switch. For a single enemy changing state, you probably don't want a full heal, but if a new monster is logically replacing the old one, you might want the full heal.
+* "sub_event": \<string\> # This is an event identifier which can be used to leverage the prerequisites and game state changes from a standard event.
+* "prerequisites": \<dictionary\> \<string\>:\<value\> # This provides a list of prerequisites based on battle state. There are currently 3 supported prerequisite types:
+
+    >"monster_health_below_percent"
+    >"player_health_below_percent"
+    >"time_above" : This counts time ticks since the last battler initialization, so you can have two battlers swap back and forth every 10 time ticks if they each have a time_above of 10.
 
 ##Game State Variables
 
