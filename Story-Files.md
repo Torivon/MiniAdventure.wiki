@@ -23,7 +23,8 @@ A story file is a json file which describese all of the attributes of the story.
 * "skills": \<list\> \<skill\> # A list of the skills available to monsters int the story
 * "battlers": \<list\> \<battler\> # A list of battlers available to the locations, and available as classes.
 * "dialog": \<list\> \<dialog\> # A list of dialog available to events and the story itself
-# "events": \<list\> \<event\> # A list of events that can be attached to locations and battlers
+* "events": \<list\> \<event\> # A list of events that can be attached to locations, battlers and battle events
+* "battle_events": \<list\> \<battle_event\> # A list of battle events that can be attached to battlers
 * "skill_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of "skills" which will be added directly to story["skills"]
 * "battler_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of "battlers" which will be added directly to story["battlers"]
 
