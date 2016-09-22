@@ -19,6 +19,7 @@ A story file is a json file which describese all of the attributes of the story.
 * "locations": \<list\> \<location\> # This is a list of location objects to which the player can travel
 * "default_activity_tracking": \<bool\> # This determines whether paths default to activity tracking or not. Defaults to False
 * "activity_threshold": \<integer\> # The number of active seconds per minute the player must maintain in order to count as active. Defaults to 30.
+* "allow_respawn_on_death": \<bool\> # Whether to end the game, or automatically reload at the last respawn point on death. Defaults to False, meaning to end the game.
 * "dungeons": \<list\> \<dungeon\> # A list of dungeons. At processing, each dungeon is turned into a list of locations.
 * "skills": \<list\> \<skill\> # A list of the skills available to monsters int the story
 * "battlers": \<list\> \<battler\> # A list of battlers available to the locations, and available as classes.
@@ -43,6 +44,7 @@ A story file is a json file which describese all of the attributes of the story.
     >`g_location_properties["rest_area"] = 1 << 0`  
     >`g_location_properties["game_win"] = 1 << 1`  
     >`g_location_properties["level_up"] = 1 << 2`  
+    >`g_location_propertires["respawn_point"] = 1 << 3`
 
 * "initial_event": \<string\> # Identifier for an event that determines whether this event is accessible from other locations. It also sets game state variables on arrival to the location
 * "events": \<list\> \<string\> # A list of events the player can choose to interact with while at the location
