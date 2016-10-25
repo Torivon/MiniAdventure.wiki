@@ -1,0 +1,1 @@
+* If you give a location the property game_win and also an initial_event, it will not correctly exit the game.
