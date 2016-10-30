@@ -2,7 +2,7 @@
 
 ## Multiple Files
 
-I have found it helpful, when making larger stories, to split them into multiple files. As described on the Story Format page, you can include extra files in your main story file. A story primarily consists of a bunch of lists of objects. Each external file should have identically named lists, with extra objects that you want included. At processing time, these lists are then grouped together, so all locations in all files end up in a single list, all battlers end up in a list together, and so on. 
+I have found it helpful, when making larger stories, to split them into multiple files. As described on the [Story Files](Story-Files) page, you can include extra files in your main story file. A story primarily consists of a bunch of lists of objects. Each external file should have identically named lists, with extra objects that you want included. At processing time, these lists are then grouped together, so all locations in all files end up in a single list, all battlers end up in a list together, and so on. 
 
 You can break a story however you like, but I like to have locations, events, and dialog separated out based on locality. You can break a story into something like chapters, and then all locations, events, and dialog for a chapter would go into their own file. Similarly, battlers can be grouped together either based where they will be encountered, or thematically. You could even put each battler in its own file along with its events and skills. 
 
