@@ -171,11 +171,17 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 
     >`time_above : This counts time ticks since the last battler initialization, so you can have two battlers swap back and forth every 10 time ticks if they each have a time_above of 10.`
 
-##Game State Variables
+## Dialog
+
+* "id": \<string\> # The identifier to be used by events to trigger this dialog
+* "name": \<string\> # The text that appears in the text box at the top of the string while the dialog is displayed.
+* "text": \<string\> # The actual text of the dialog. This is drawn in a scrolling text box in the center of the screen.
+
+## Game State Variables
 
 Game state variables are defined and used in events. The creator of a story does not need to make any kind of global list. Simply using a variable name in a prerequisite or state-change list will allocate a spot in the bit array for that variable. By default, each story is limited to 256 boolean variables. 
 
-##Key Items
+## Key Items
 
 * "id": \<string\> # This is the id of the game state variable that represents this key item.
 * "name": \<string\> # The name by which the key item will be referenced when the player activates the Key Item menu option.
