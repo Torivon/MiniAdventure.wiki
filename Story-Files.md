@@ -33,6 +33,7 @@ A story file is a json file which describese all of the attributes of the story.
 ##Location
 
 * "id": \<string\> # unique identifier for the location. During processing, these are turned into indexes directly into the processed file.
+* "name": \<string\>
 * "menu_name": \<string\>
 * "menu_description": \<string\>
 * "adjacent_locations": \<list\> \<string\> # This is a list of location ids to which one can move from the given location. A location with a length bigger than 0, will only use the first two entries.
