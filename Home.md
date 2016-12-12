@@ -15,4 +15,4 @@ To make your own story, there are a number of steps to follow.
 
 * Visit [Customizing a Story](Customizing-Miniadventure). This will walk you through the steps of creating your own project with a unique UUID and its own name. This is required if you want to publish your story on the Pebble app store. 
 * Inspect the existing stories in the Github repository. The two published stories are DungeonCrawl.json and PuzzleDungeon.json. They each have some subfiles to divide the story into more manageable pieces.
-* Read up on [story format](Story). This will be your primary reference for how all of the pieces of a story fit together and what the options are.
+* Read up on [Story Files](Story-Files). This will be your primary reference for how all of the pieces of a story fit together and what the options are.
