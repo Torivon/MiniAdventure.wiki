@@ -28,6 +28,7 @@ A story file is a json file which describese all of the attributes of the story.
 * "dialog": \<list\> \<dialog\> # A list of dialog available to events and the story itself
 * "events": \<list\> \<event\> # A list of events that can be attached to locations, battlers and battle events
 * "battle_events": \<list\> \<battle_event\> # A list of battle events that can be attached to battlers
+* "key_items": \<list\> \<key_item\> # A list of key items which are names for game variables
 * "external_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of named lists of anything that can normally be included in a story, such as "locations", "battlers", or "events"
 
 ##Location
@@ -173,3 +174,8 @@ A dungeon will be unrolled into a series of locations. These locations alternate
 ##Game State Variables
 
 Game state variables are defined and used in events. The creator of a story does not need to make any kind of global list. Simply using a variable name in a prerequisite or state-change list will allocate a spot in the bit array for that variable. By default, each story is limited to 256 boolean variables. 
+
+##Key Items
+
+* "id": \<string\> # This is the id of the game state variable that represents this key item.
+* "name": \<string\> # The name by which the key item will be referenced when the player activates the Key Item menu option.
