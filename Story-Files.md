@@ -16,23 +16,25 @@ A story file is a json file which describese all of the attributes of the story.
 * "classes": \<list\> \<string\> # the ids of all allowed classes for the story. These must be valid battler ids.
 * "opening_dialog": \<string\> # The identifier for a dialog to play whenever the game is reset.
 * "win_dialog": \<string\> # The identifier for a dialog to play when the player finishes the game.
-* "locations": \<list\> \<location\> # This is a list of location objects to which the player can travel
+* "credits_dialog": \<string\> # The identifier for a dialog the story credits.
 * "default_activity_tracking": \<bool\> # This determines whether paths default to activity tracking or not. Defaults to False
 * "activity_threshold": \<integer\> # The number of active seconds per minute the player must maintain in order to count as active. Defaults to 30.
 * "allow_respawn_on_death": \<bool\> # Whether to end the game, or automatically reload at the last respawn point on death. Defaults to False, meaning to end the game.
+* "debug_variable": \<string\> # The name of the debug variable. This defaults to "debug" and can be turned on by setting #define PUBLISH to 0 in MiniAdventure.h
+* "locations": \<list\> \<location\> # This is a list of location objects to which the player can travel
 * "dungeons": \<list\> \<dungeon\> # A list of dungeons. At processing, each dungeon is turned into a list of locations.
 * "skills": \<list\> \<skill\> # A list of the skills available to monsters int the story
 * "battlers": \<list\> \<battler\> # A list of battlers available to the locations, and available as classes.
 * "dialog": \<list\> \<dialog\> # A list of dialog available to events and the story itself
 * "events": \<list\> \<event\> # A list of events that can be attached to locations, battlers and battle events
 * "battle_events": \<list\> \<battle_event\> # A list of battle events that can be attached to battlers
-* "skill_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of "skills" which will be added directly to story["skills"]
-* "battler_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of "battlers" which will be added directly to story["battlers"]
+* "external_files": \<list\> \<string\> # A list of filenames. Each json file should contain a list of named lists of anything that can normally be included in a story, such as "locations", "battlers", or "events"
 
 ##Location
 
 * "id": \<string\> # unique identifier for the location. During processing, these are turned into indexes directly into the processed file.
-* "name": \<string\>
+* "menu_name": \<string\>
+* "menu_description": \<string\>
 * "adjacent_locations": \<list\> \<string\> # This is a list of location ids to which one can move from the given location. A location with a length bigger than 0, will only use the first two entries.
 * "background_images": \<list\> \<string\> # This is a list of filenames for images that can be shown while traversing the location. For the moment, these files must already be included in the appinfo.json file.
 * "length": \<integer\> # The number of minutes it takes to journey across the location. If this is zero, the player is simply given a menu of new locations to which to travel.
