@@ -17,7 +17,7 @@ To make your own story, there are a number of steps to follow.
 * Inspect the existing stories in the Github repository. The two published stories are DungeonCrawl.json and PuzzleDungeon.json. They each have some subfiles to divide the story into more manageable pieces.
 * Read up on [Story Files](Story-Files). This will be your primary reference for how all of the pieces of a story fit together and what the options are.
 * You will probably want to [make art](Making-Art).
-* If you are having difficulties, the page on [debugging](Story-And-Debugging) might help.
+* If you are having difficulties, the page on [debugging](Story-Creation-And-Debugging) might help.
 * Last, you should check out the [known issues](Known-Issues) page for a list of things that are currently not working. 
 
 If you come across any feature that seems broken, or a feature you want, create an issue or send me a message.
